@@ -1,28 +1,41 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fushiid — Network & Tech Enthusiast | Web Developer</title>
   <meta name="description" content="Portofolio resmi Fushiid — Developer, Network & MikroTik Engineer, Linux Home Lab, dan Web Builder." />
   
+  <!-- Sinkronisasi Tema (Dark / Light Mode) sebelum halaman dirender -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Font Awesome untuk Ikon -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
@@ -40,22 +53,33 @@
     ::-webkit-scrollbar {
       width: 8px;
     }
-    ::-webkit-scrollbar-track {
+    html.dark ::-webkit-scrollbar-track {
       background: #060913;
     }
-    ::-webkit-scrollbar-thumb {
+    html:not(.dark) ::-webkit-scrollbar-track {
+      background: #f8fafc;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
       background: #1e293b;
+      border-radius: 9999px;
+    }
+    html:not(.dark) ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #06b6d4;
     }
 
-    /* Pola Grid Latar Belakang */
+    /* Pola Grid Latar Belakang Adaptif */
     .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    html.dark .bg-grid-pattern {
       background-image: linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
                         linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
-      background-size: 40px 40px;
     }
 
     /* Animasi Reveal saat Scroll */
@@ -70,59 +94,71 @@
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-900 dark:selection:text-cyan-200 overflow-x-hidden transition-colors duration-300">
 
   <!-- Efek Cahaya Latar Belakang (Ambient Glow) -->
   <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl"></div>
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/15 rounded-full blur-3xl"></div>
     <div class="absolute top-1/3 -right-40 w-[30rem] h-[30rem] bg-emerald-500/10 rounded-full blur-3xl"></div>
     <div class="absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]"></div>
   </div>
 
   <!-- ================= NAVBAR ================= -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <!-- Logo -->
       <a href="#beranda" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-500 flex items-center justify-center text-slate-950 font-mono font-bold text-lg shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-          F
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-white dark:text-slate-950 font-mono font-bold text-lg shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          f
         </div>
-        <span class="font-bold text-lg tracking-tight text-white">
-          Fushiid<span class="text-cyan-400">.dev</span>
+        <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">
+          fushiid<span class="text-cyan-600 dark:text-cyan-400">.</span>
         </span>
       </a>
 
       <!-- Menu Navigasi Desktop -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#tentang" class="hover:text-cyan-400 transition-colors">Tentang</a>
-        <a href="#keahlian" class="hover:text-cyan-400 transition-colors">Keahlian</a>
-        <a href="#proyek" class="hover:text-cyan-400 transition-colors">Proyek</a>
-        <a href="kontak.html" class="hover:text-cyan-400 transition-colors">Kontak</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#tentang" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Tentang</a>
+        <a href="#keahlian" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Keahlian</a>
+        <a href="proyek.html" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Proyek</a>
+        <a href="kontak.html" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Kontak</a>
       </nav>
 
-      <!-- Tombol Aksi & Hamburger Mobile -->
-      <div class="flex items-center gap-3">
+      <!-- Tombol Theme Toggle, Aksi & Hamburger Mobile -->
+      <div class="flex items-center gap-2.5">
+        <!-- Tombol Mode Terang / Gelap -->
+        <button id="theme-toggle" type="button" aria-label="Ganti Mode Terang atau Gelap" title="Ganti Tema (Terang / Gelap)"
+                class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all cursor-pointer">
+          <svg class="hidden dark:block w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg class="block dark:hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
         <a href="https://github.com/fushiid" target="_blank" rel="noopener noreferrer"
-           class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-sm font-medium text-slate-200 transition-all">
+           class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-sm font-medium text-slate-700 dark:text-slate-200 transition-all">
           <i class="fa-brands fa-github text-base"></i>
           <span>GitHub</span>
         </a>
         <button id="mobile-menu-btn" aria-label="Buka Menu"
-                class="md:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">
+                class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
           <i class="fa-solid fa-bars text-lg"></i>
         </button>
       </div>
     </div>
 
     <!-- Menu Dropdown Mobile -->
-    <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-lg border-b border-slate-800 px-4 pt-3 pb-5 space-y-2">
-      <a href="#tentang" class="block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-cyan-400 font-medium">Tentang Saya</a>
-      <a href="#keahlian" class="block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-cyan-400 font-medium">Keahlian Teknis</a>
-      <a href="#proyek" class="block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-cyan-400 font-medium">Proyek Pilihan</a>
-      <a href="kontak.html" class="block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-cyan-400 font-medium">Kontak</a>
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800 px-4 pt-3 pb-5 space-y-2">
+      <a href="#tentang" class="block px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cyan-600 dark:hover:text-cyan-400 font-medium">Tentang Saya</a>
+      <a href="#keahlian" class="block px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cyan-600 dark:hover:text-cyan-400 font-medium">Keahlian Teknis</a>
+      <a href="proyek.html" class="block px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cyan-600 dark:hover:text-cyan-400 font-medium">Proyek Pilihan</a>
+      <a href="kontak.html" class="block px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cyan-600 dark:hover:text-cyan-400 font-medium">Kontak</a>
       <div class="pt-2">
         <a href="https://github.com/fushiid" target="_blank" rel="noopener noreferrer"
-           class="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-medium">
+           class="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 font-medium">
           <i class="fa-brands fa-github"></i>
           <span>Kunjungi GitHub @fushiid</span>
         </a>
@@ -136,56 +172,56 @@
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         <!-- Kolom Teks Kiri -->
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-mono">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-mono">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span>
             <span>Tersedia untuk Kolaborasi & Proyek IT</span>
           </div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
-            Halo, saya <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400">Fushiid</span>.
-            <span class="block text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-300 mt-3">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+            Halo, saya <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 via-teal-500 to-emerald-500 dark:from-cyan-400 dark:via-teal-300 dark:to-emerald-400">Fushiid</span>.
+            <span class="block text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-600 dark:text-slate-300 mt-3">
               Network & Tech Enthusiast.
             </span>
           </h1>
 
-          <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl">
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
             Membangun infrastruktur jaringan yang stabil dengan MikroTik, mengelola server Linux Home Lab, serta merancang aplikasi web modern yang cepat, bersih, dan fungsional.
           </p>
 
           <!-- Tombol Utama -->
           <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#proyek"
-               class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-semibold shadow-lg shadow-cyan-500/20 transition-all hover:-translate-y-0.5">
+            <a href="proyek.html"
+               class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 dark:from-cyan-500 dark:to-emerald-500 hover:from-cyan-500 hover:to-emerald-500 dark:hover:from-cyan-400 dark:hover:to-emerald-400 text-white dark:text-slate-950 font-semibold shadow-lg shadow-cyan-500/20 transition-all hover:-translate-y-0.5">
               <span>Lihat Karya</span>
               <i class="fa-solid fa-arrow-right text-sm"></i>
             </a>
             <a href="kontak.html"
-               class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold transition-all hover:-translate-y-0.5">
-              <i class="fa-regular fa-paper-plane text-cyan-400"></i>
+               class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-semibold transition-all hover:-translate-y-0.5">
+              <i class="fa-regular fa-paper-plane text-cyan-600 dark:text-cyan-400"></i>
               <span>Hubungi Saya</span>
             </a>
           </div>
 
           <!-- Statistik Ringkas -->
-          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg">
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 max-w-lg">
             <div>
-              <p class="text-2xl sm:text-3xl font-bold text-white font-mono">15+</p>
-              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Topologi & Lab</p>
+              <p class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-mono">15+</p>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Topologi & Lab</p>
             </div>
             <div>
-              <p class="text-2xl sm:text-3xl font-bold text-cyan-400 font-mono">99.9%</p>
-              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Fokus Uptime</p>
+              <p class="text-2xl sm:text-3xl font-bold text-cyan-600 dark:text-cyan-400 font-mono">99.9%</p>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Fokus Uptime</p>
             </div>
             <div>
-              <p class="text-2xl sm:text-3xl font-bold text-emerald-400 font-mono">10+</p>
-              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Proyek Web & Tools</p>
+              <p class="text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400 font-mono">10+</p>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Proyek Web & Tools</p>
             </div>
           </div>
         </div>
 
         <!-- Kolom Terminal Card Kanan -->
         <div class="lg:col-span-5">
-          <div class="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-2xl shadow-cyan-950/30 overflow-hidden">
+          <div class="rounded-2xl bg-slate-900/95 border border-slate-800 shadow-2xl shadow-cyan-950/20 overflow-hidden">
             <!-- Header Window Terminal -->
             <div class="px-4 py-3 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
               <div class="flex items-center gap-2">
@@ -224,7 +260,7 @@
 
     <!-- ================= TENTANG SAYA ================= -->
     <section id="tentang" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
-      <div class="rounded-3xl bg-slate-900/60 border border-slate-800/90 p-6 sm:p-10 lg:p-12 backdrop-blur-sm">
+      <div class="rounded-3xl bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/90 p-6 sm:p-10 lg:p-12 backdrop-blur-sm shadow-sm">
         <div class="grid lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-4 flex flex-col items-center text-center">
             <div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl p-1 bg-gradient-to-br from-cyan-400 to-emerald-500 shadow-xl shadow-cyan-500/15">
@@ -233,29 +269,29 @@
                    alt="Foto Profil Fushiid"
                    class="w-full h-full object-cover rounded-[20px] bg-slate-950" />
             </div>
-            <h3 class="mt-4 text-xl font-bold text-white">Fushiid</h3>
-            <p class="text-sm font-mono text-cyan-400">@fushiid</p>
+            <h3 class="mt-4 text-xl font-bold text-slate-900 dark:text-white">Fushiid</h3>
+            <p class="text-sm font-mono text-cyan-600 dark:text-cyan-400">@fushiid</p>
           </div>
 
           <div class="lg:col-span-8 space-y-4">
-            <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-cyan-400">
+            <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
               <i class="fa-solid fa-terminal"></i>
               <span>Tentang Saya</span>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
               Menghubungkan Infrastruktur Jaringan dengan Pengembangan Web Modern
             </h2>
-            <p class="text-slate-300 leading-relaxed">
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
               Saya adalah seorang praktisi dan antusias teknologi yang tertarik pada bagaimana sistem bekerja dari lapisan jaringan paling dasar hingga antarmuka web yang digunakan pengguna.
             </p>
-            <p class="text-slate-400 leading-relaxed">
-              Sehari-hari saya mengeksplorasi konfigurasi routing dan manajemen bandwidth menggunakan <strong class="text-slate-200 font-medium">MikroTik</strong>, menjalankan layanan mandiri di <strong class="text-slate-200 font-medium">Linux Home Lab</strong>, serta membangun aplikasi web responsif menggunakan <strong class="text-slate-200 font-medium">HTML, Tailwind CSS, dan JavaScript</strong>. Bagi saya, dokumentasi yang rapi dan solusi praktis adalah kunci setiap proyek.
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+              Sehari-hari saya mengeksplorasi konfigurasi routing dan manajemen bandwidth menggunakan <strong class="text-slate-900 dark:text-slate-200 font-medium">MikroTik</strong>, menjalankan layanan mandiri di <strong class="text-slate-900 dark:text-slate-200 font-medium">Linux Home Lab</strong>, serta membangun aplikasi web responsif menggunakan <strong class="text-slate-900 dark:text-slate-200 font-medium">HTML, Tailwind CSS, dan JavaScript</strong>. Bagi saya, dokumentasi yang rapi dan solusi praktis adalah kunci setiap proyek.
             </p>
             <div class="pt-2 flex flex-wrap gap-2.5">
-              <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-slate-300">#ProblemSolver</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-slate-300">#HomeLabber</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-slate-300">#OpenSource</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-slate-300">#CleanUI</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/70 text-xs font-mono text-slate-700 dark:text-slate-300">#ProblemSolver</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/70 text-xs font-mono text-slate-700 dark:text-slate-300">#HomeLabber</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/70 text-xs font-mono text-slate-700 dark:text-slate-300">#OpenSource</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/70 text-xs font-mono text-slate-700 dark:text-slate-300">#CleanUI</span>
             </div>
           </div>
         </div>
@@ -265,334 +301,106 @@
     <!-- ================= KEAHLIAN TEKNIS ================= -->
     <section id="keahlian" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
       <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Kompetensi Utama</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Keahlian Teknis</h2>
-        <p class="text-slate-400 mt-3">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Kompetensi Utama</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Keahlian Teknis</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-3">
           Kombinasi keahlian infrastruktur jaringan, administrasi server, pengembangan web, dan visual digital.
         </p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- Card 1: Networking & MikroTik -->
-        <div class="group rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 p-6 transition-all duration-300 hover:-translate-y-1">
-          <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+        <div class="group rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 dark:hover:border-cyan-500/50 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-xl mb-5 group-hover:scale-110 transition-transform">
             <i class="fa-solid fa-network-wired"></i>
           </div>
-          <h3 class="text-lg font-bold text-white mb-2">Networking & MikroTik</h3>
-          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Networking & MikroTik</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
             Perancangan topologi jaringan lokal, manajemen traffic, dan keamanan gateway.
           </p>
-          <ul class="space-y-2 text-xs font-mono text-slate-300">
-            <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> RouterOS & Winbox</li>
-            <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> VLAN, Hotspot & PPPoE</li>
-            <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> Queue Tree & Load Balance</li>
-            <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> WireGuard / OpenVPN</li>
+          <ul class="space-y-2 text-xs font-mono text-slate-700 dark:text-slate-300">
+            <li class="flex items-center gap-2"><span class="text-cyan-600 dark:text-cyan-400">▹</span> RouterOS & Winbox</li>
+            <li class="flex items-center gap-2"><span class="text-cyan-600 dark:text-cyan-400">▹</span> VLAN, Hotspot & PPPoE</li>
+            <li class="flex items-center gap-2"><span class="text-cyan-600 dark:text-cyan-400">▹</span> Queue Tree & Load Balance</li>
+            <li class="flex items-center gap-2"><span class="text-cyan-600 dark:text-cyan-400">▹</span> WireGuard / OpenVPN</li>
           </ul>
         </div>
 
         <!-- Card 2: Linux & Server Home Lab -->
-        <div class="group rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/50 p-6 transition-all duration-300 hover:-translate-y-1">
-          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+        <div class="group rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 dark:hover:border-emerald-500/50 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-xl mb-5 group-hover:scale-110 transition-transform">
             <i class="fa-solid fa-server"></i>
           </div>
-          <h3 class="text-lg font-bold text-white mb-2">Linux & Server Home Lab</h3>
-          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Linux & Server Home Lab</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
             Deployment layanan mandiri, virtualisasi, dan otomasi server berbasis Linux.
           </p>
-          <ul class="space-y-2 text-xs font-mono text-slate-300">
-            <li class="flex items-center gap-2"><span class="text-emerald-400">▹</span> Ubuntu & Debian Server</li>
-            <li class="flex items-center gap-2"><span class="text-emerald-400">▹</span> Docker & Compose</li>
-            <li class="flex items-center gap-2"><span class="text-emerald-400">▹</span> Nginx Reverse Proxy</li>
-            <li class="flex items-center gap-2"><span class="text-emerald-400">▹</span> Bash Scripting & SSH</li>
+          <ul class="space-y-2 text-xs font-mono text-slate-700 dark:text-slate-300">
+            <li class="flex items-center gap-2"><span class="text-emerald-600 dark:text-emerald-400">▹</span> Ubuntu & Debian Server</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-600 dark:text-emerald-400">▹</span> Docker & Compose</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-600 dark:text-emerald-400">▹</span> Nginx Reverse Proxy</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-600 dark:text-emerald-400">▹</span> Bash Scripting & SSH</li>
           </ul>
         </div>
 
         <!-- Card 3: Web Development -->
-        <div class="group rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 p-6 transition-all duration-300 hover:-translate-y-1">
-          <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+        <div class="group rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 dark:hover:border-cyan-500/50 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-xl mb-5 group-hover:scale-110 transition-transform">
             <i class="fa-solid fa-code"></i>
           </div>
-          <h3 class="text-lg font-bold text-white mb-2">Web Development</h3>
-          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Web Development</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
             Pengembangan antarmuka web modern yang ringan, responsif, dan terstruktur.
           </p>
-          <ul class="space-y-2 text-xs font-mono text-slate-300">
-            <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> HTML5 & CSS3 Modern</li>
-            <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> Tailwind CSS</li>
-            <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> JavaScript (ES6+)</li>
-            <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> Git & GitHub Pages</li>
+          <ul class="space-y-2 text-xs font-mono text-slate-700 dark:text-slate-300">
+            <li class="flex items-center gap-2"><span class="text-cyan-600 dark:text-cyan-400">▹</span> HTML5 & CSS3 Modern</li>
+            <li class="flex items-center gap-2"><span class="text-cyan-600 dark:text-cyan-400">▹</span> Tailwind CSS</li>
+            <li class="flex items-center gap-2"><span class="text-cyan-600 dark:text-cyan-400">▹</span> JavaScript (ES6+)</li>
+            <li class="flex items-center gap-2"><span class="text-cyan-600 dark:text-cyan-400">▹</span> Git & GitHub Pages</li>
           </ul>
         </div>
 
         <!-- Card 4: Desain & Konten Digital -->
-        <div class="group rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/50 p-6 transition-all duration-300 hover:-translate-y-1">
-          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+        <div class="group rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 dark:hover:border-emerald-500/50 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-xl mb-5 group-hover:scale-110 transition-transform">
             <i class="fa-solid fa-pen-nib"></i>
           </div>
-          <h3 class="text-lg font-bold text-white mb-2">Desain & Konten Digital</h3>
-          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Desain & Konten Digital</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
             Perancangan antarmuka intuitif dan aset visual pendukung identitas digital.
           </p>
-          <ul class="space-y-2 text-xs font-mono text-slate-300">
-            <li class="flex items-center gap-2"><span class="text-emerald-400">▹</span> Wireframing & UI Design</li>
-            <li class="flex items-center gap-2"><span class="text-emerald-400">▹</span> Diagram Topologi Jaringan</li>
-            <li class="flex items-center gap-2"><span class="text-emerald-400">▹</span> Dokumentasi Teknis</li>
-            <li class="flex items-center gap-2"><span class="text-emerald-400">▹</span> Optimasi Aset Web</li>
+          <ul class="space-y-2 text-xs font-mono text-slate-700 dark:text-slate-300">
+            <li class="flex items-center gap-2"><span class="text-emerald-600 dark:text-emerald-400">▹</span> Wireframing & UI Design</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-600 dark:text-emerald-400">▹</span> Diagram Topologi Jaringan</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-600 dark:text-emerald-400">▹</span> Dokumentasi Teknis</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-600 dark:text-emerald-400">▹</span> Optimasi Aset Web</li>
           </ul>
         </div>
       </div>
-    </section>
 
-    <!-- ================= PROYEK PILIHAN + FILTER ================= -->
-    <section id="proyek" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Portofolio Karya</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Proyek Pilihan</h2>
-          <p class="text-slate-400 mt-2 max-w-xl">
-            Beberapa eksplorasi proyek jaringan, otomasi server, dan pengembangan antarmuka web.
-          </p>
-        </div>
-
-        <!-- Tombol Filter Kategori -->
-        <div id="filter-buttons" class="flex flex-wrap gap-2">
-          <button data-filter="all"
-                  class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-cyan-500 text-slate-950 font-semibold transition-all">
-            Semua
-          </button>
-          <button data-filter="network"
-                  class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
-            Networking
-          </button>
-          <button data-filter="server"
-                  class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
-            Server & Linux
-          </button>
-          <button data-filter="web"
-                  class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
-            Web Dev
-          </button>
-        </div>
-      </div>
-
-      <!-- Grid Kartu Proyek -->
-      <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Proyek 1 -->
-        <article data-category="network"
-                 class="project-card group rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
-          <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 text-xs font-mono">Networking</span>
-              <a href="https://github.com/fushiid" target="_blank" rel="noopener noreferrer" aria-label="Lihat di GitHub"
-                 class="text-slate-400 hover:text-white transition-colors">
-                <i class="fa-brands fa-github text-lg"></i>
-              </a>
-            </div>
-            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">
-              MikroTik Dual-WAN Failover & QoS
-            </h3>
-            <p class="text-sm text-slate-400 leading-relaxed mb-5 flex-1">
-              Konfigurasi otomatis perpindahan jalur ISP (Recursive Routing) disertai pembagian bandwidth adil menggunakan Queue Tree & PCQ.
-            </p>
-            <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-800/80 text-xs font-mono text-slate-300">
-              <span>RouterOS</span>
-              <span>•</span>
-              <span>PCC</span>
-              <span>•</span>
-              <span>Queue Tree</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Proyek 2 -->
-        <article data-category="web"
-                 class="project-card group rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
-          <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-mono">Web Dev</span>
-              <a href="https://github.com/fushiid" target="_blank" rel="noopener noreferrer" aria-label="Lihat di GitHub"
-                 class="text-slate-400 hover:text-white transition-colors">
-                <i class="fa-brands fa-github text-lg"></i>
-              </a>
-            </div>
-            <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
-              Custom MikroTik Hotspot Login UI
-            </h3>
-            <p class="text-sm text-slate-400 leading-relaxed mb-5 flex-1">
-              Template halaman login WiFi Hotspot MikroTik responsif dengan tampilan modern, pilihan paket voucher, dan status koneksi interaktif.
-            </p>
-            <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-800/80 text-xs font-mono text-slate-300">
-              <span>HTML5</span>
-              <span>•</span>
-              <span>Tailwind</span>
-              <span>•</span>
-              <span>MikroTik Variables</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Proyek 3 -->
-        <article data-category="server"
-                 class="project-card group rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
-          <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 text-xs font-mono">Server & Linux</span>
-              <a href="https://github.com/fushiid" target="_blank" rel="noopener noreferrer" aria-label="Lihat di GitHub"
-                 class="text-slate-400 hover:text-white transition-colors">
-                <i class="fa-brands fa-github text-lg"></i>
-              </a>
-            </div>
-            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">
-              Self-Hosted Home Lab Stack
-            </h3>
-            <p class="text-sm text-slate-400 leading-relaxed mb-5 flex-1">
-              Arsitektur server rumah berbasis Docker Compose yang menjalankan Pi-hole DNS Adblocker, Uptime Kuma monitoring, dan Nginx Proxy.
-            </p>
-            <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-800/80 text-xs font-mono text-slate-300">
-              <span>Ubuntu</span>
-              <span>•</span>
-              <span>Docker</span>
-              <span>•</span>
-              <span>Nginx</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Proyek 4 -->
-        <article data-category="web"
-                 class="project-card group rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
-          <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-mono">Web Dev</span>
-              <a href="https://github.com/fushiid" target="_blank" rel="noopener noreferrer" aria-label="Lihat di GitHub"
-                 class="text-slate-400 hover:text-white transition-colors">
-                <i class="fa-brands fa-github text-lg"></i>
-              </a>
-            </div>
-            <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
-              Subnetting & IP Calculator Web
-            </h3>
-            <p class="text-sm text-slate-400 leading-relaxed mb-5 flex-1">
-              Alat bantu berbasis browser untuk menghitung network address, broadcast, rentang host aktif, dan wildcard mask secara instan.
-            </p>
-            <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-800/80 text-xs font-mono text-slate-300">
-              <span>JavaScript</span>
-              <span>•</span>
-              <span>CIDR</span>
-              <span>•</span>
-              <span>GitHub Pages</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Proyek 5 -->
-        <article data-category="network"
-                 class="project-card group rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
-          <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 text-xs font-mono">Networking</span>
-              <a href="https://github.com/fushiid" target="_blank" rel="noopener noreferrer" aria-label="Lihat di GitHub"
-                 class="text-slate-400 hover:text-white transition-colors">
-                <i class="fa-brands fa-github text-lg"></i>
-              </a>
-            </div>
-            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">
-              Segmentasi VLAN & WireGuard Remote
-            </h3>
-            <p class="text-sm text-slate-400 leading-relaxed mb-5 flex-1">
-              Pemisahan jaringan IoT, tamu, dan server utama dengan aturan firewall ketat serta akses jarak jauh aman melalui WireGuard VPN.
-            </p>
-            <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-800/80 text-xs font-mono text-slate-300">
-              <span>VLAN 802.1Q</span>
-              <span>•</span>
-              <span>WireGuard</span>
-              <span>•</span>
-              <span>Firewall</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Proyek 6 -->
-        <article data-category="server"
-                 class="project-card group rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
-          <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-mono">Server & Linux</span>
-              <a href="https://github.com/fushiid" target="_blank" rel="noopener noreferrer" aria-label="Lihat di GitHub"
-                 class="text-slate-400 hover:text-white transition-colors">
-                <i class="fa-brands fa-github text-lg"></i>
-              </a>
-            </div>
-            <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
-              Auto-Backup Script & Telegram Alert
-            </h3>
-            <p class="text-sm text-slate-400 leading-relaxed mb-5 flex-1">
-              Skrip Bash terjadwal (cronjob) untuk mencadangkan konfigurasi server dan mengirim notifikasi status ke bot Telegram.
-            </p>
-            <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-800/80 text-xs font-mono text-slate-300">
-              <span>Bash</span>
-              <span>•</span>
-              <span>Cron</span>
-              <span>•</span>
-              <span>Telegram API</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ================= KONTAK ================= -->
-    <section id="kontak" class="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto reveal">
-      <div class="rounded-3xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 p-8 sm:p-12 text-center shadow-2xl">
-        <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Mari Terhubung</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Punya Ide atau Diskusi Proyek?</h2>
-        <p class="text-slate-400 mt-3 max-w-xl mx-auto leading-relaxed">
-          Jangan ragu untuk menghubungi saya seputar kolaborasi web, diskusi jaringan MikroTik, atau eksplorasi teknologi lainnya.
-        </p>
-
-        <!-- Kotak Salin Email -->
-        <div class="mt-8 inline-flex flex-col sm:flex-row items-center gap-3 p-2.5 rounded-2xl bg-slate-950 border border-slate-800 max-w-full">
-          <div class="flex items-center gap-2.5 px-3 py-1.5 text-sm sm:text-base font-mono text-slate-200">
-            <i class="fa-regular fa-envelope text-cyan-400"></i>
-            <span id="email-text">fushiid.dev@gmail.com</span>
-          </div>
-          <button id="copy-email-btn"
-                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition-all cursor-pointer">
-            <i id="copy-icon" class="fa-regular fa-copy"></i>
-            <span id="copy-label">Salin Email</span>
-          </button>
-        </div>
-
-        <!-- Notifikasi Salin Berhasil -->
-        <p id="copy-feedback" class="text-xs font-mono text-emerald-400 mt-3 opacity-0 transition-opacity duration-300">
-          ✓ Alamat email berhasil disalin ke clipboard!
-        </p>
-
-        <!-- Tautan Sosial / GitHub -->
-        <div class="mt-8 pt-8 border-t border-slate-800/80 flex flex-wrap items-center justify-center gap-4">
-          <a href="https://github.com/fushiid" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm transition-all">
-            <i class="fa-brands fa-github text-lg text-white"></i>
-            <span>github.com/fushiid</span>
-          </a>
-          <a href="mailto:fushiid.dev@gmail.com"
-             class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm transition-all">
-            <i class="fa-solid fa-paper-plane text-emerald-400"></i>
-            <span>Kirim Email Langsung</span>
-          </a>
-        </div>
+      <!-- Ajakan ke Halaman Proyek -->
+      <div class="mt-12 text-center">
+        <a href="proyek.html"
+           class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all shadow-sm">
+          <span>Jelajahi Semua Proyek Pilihan</span>
+          <i class="fa-solid fa-arrow-right text-xs text-cyan-600 dark:text-cyan-400"></i>
+        </a>
       </div>
     </section>
   </main>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-500">
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-500 transition-colors duration-300">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p>© <span id="current-year"></span> <span class="text-slate-300 font-medium">Fushiid</span>. Dibangun dengan HTML, Tailwind CSS & GitHub Pages.</p>
-      <a href="#beranda" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-cyan-400 transition-colors font-mono text-xs">
-        <span>Kembali ke atas</span>
-        <i class="fa-solid fa-arrow-up"></i>
-      </a>
+      <p>© <span id="current-year"></span> <span class="text-slate-800 dark:text-slate-300 font-medium">fushiid.</span> Dibangun dengan HTML, Tailwind CSS & GitHub Pages.</p>
+      <div class="flex items-center gap-5 font-mono text-xs">
+        <a href="proyek.html" class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Proyek</a>
+        <a href="kontak.html" class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Kontak</a>
+        <a href="#beranda" class="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+          <span>Ke Atas</span>
+          <i class="fa-solid fa-arrow-up"></i>
+        </a>
+      </div>
     </div>
   </footer>
 
@@ -601,7 +409,15 @@
     // 1. Tahun Otomatis di Footer
     document.getElementById('current-year').textContent = new Date().getFullYear();
 
-    // 2. Toggle Menu Mobile
+    // 2. Toggle Tema Terang / Gelap (Sinkron dengan localStorage 'theme')
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    themeToggleBtn.addEventListener('click', () => {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // 3. Toggle Menu Mobile
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
 
@@ -609,81 +425,13 @@
       mobileMenu.classList.toggle('hidden');
     });
 
-    // Tutup menu mobile saat link diklik
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         mobileMenu.classList.add('hidden');
       });
     });
 
-    // 3. Filter Kategori Proyek Interaktif
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        // Reset gaya semua tombol
-        filterButtons.forEach(btn => {
-          btn.classList.remove('bg-cyan-500', 'text-slate-950', 'font-semibold');
-          btn.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
-        });
-
-        // Aktifkan tombol yang diklik
-        button.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
-        button.classList.add('bg-cyan-500', 'text-slate-950', 'font-semibold');
-
-        const selectedCategory = button.getAttribute('data-filter');
-
-        projectCards.forEach(card => {
-          const cardCategory = card.getAttribute('data-category');
-          if (selectedCategory === 'all' || selectedCategory === cardCategory) {
-            card.classList.remove('hidden');
-            card.animate(
-              [
-                { opacity: 0, transform: 'scale(0.96)' },
-                { opacity: 1, transform: 'scale(1)' }
-              ],
-              { duration: 250, easing: 'ease-out' }
-            );
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-    // 4. Tombol Salin Email ke Clipboard (Kompatibel dengan iFrame/GitHub Pages)
-    const copyEmailBtn = document.getElementById('copy-email-btn');
-    const emailText = document.getElementById('email-text').textContent.trim();
-    const copyLabel = document.getElementById('copy-label');
-    const copyIcon = document.getElementById('copy-icon');
-    const copyFeedback = document.getElementById('copy-feedback');
-
-    copyEmailBtn.addEventListener('click', () => {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = emailText;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-
-      // Ubah tampilan tombol sementara
-      copyLabel.textContent = 'Tersalin!';
-      copyIcon.className = 'fa-solid fa-check';
-      copyEmailBtn.classList.remove('bg-cyan-500', 'hover:bg-cyan-400');
-      copyEmailBtn.classList.add('bg-emerald-400');
-      copyFeedback.classList.remove('opacity-0');
-
-      setTimeout(() => {
-        copyLabel.textContent = 'Salin Email';
-        copyIcon.className = 'fa-regular fa-copy';
-        copyEmailBtn.classList.remove('bg-emerald-400');
-        copyEmailBtn.classList.add('bg-cyan-500', 'hover:bg-cyan-400');
-        copyFeedback.classList.add('opacity-0');
-      }, 2500);
-    });
-
-    // 5. Animasi Reveal Halus saat Scroll
+    // 4. Animasi Reveal Halus saat Scroll
     const revealElements = document.querySelectorAll('.reveal');
     const revealOnScroll = () => {
       const windowHeight = window.innerHeight;
